@@ -38,7 +38,9 @@ With plain inter-VLAN routing, the core switch can route between every VLAN, and
 
 ## What I learned
 
-<!-- Write 2-3 honest sentences here: a problem you hit while building this and how you solved it. Delete this comment when done. -->
+Splitting each security zone into its own VRF, with its own OSPF process and transit link to the firewall, taught me that good segmentation comes from the design, not from piling ACLs onto the core. A strict numbering scheme (VLAN, route distinguisher and OSPF process all matching) was what kept nine VRFs readable.
+
+Preparing these configs for publishing taught me something too. Reading them line by line to strip out secrets, I found things I'd missed while building: a leftover local admin account with a plain-text password, admin access still enabled on a WAN interface, and an SD-WAN gateway outside its interface's subnet. That's now a habit: review a config as if someone else wrote it before calling it done.
 
 ---
 Sanitized: passwords, hashes, keys, certificates, serial numbers, local accounts, lab-only policies and the domain are removed. IPv4 addresses are mapped to 10.0.&lt;vlan&gt;.0 and IPv6 to the 2001:DB8::/32 documentation prefix.
